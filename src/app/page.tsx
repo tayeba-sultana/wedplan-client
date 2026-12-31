@@ -21,5 +21,15 @@ export default function Home(){
     </section>
     <Categories/>
     <Featured/>
+    <section className="wrap py-16 grid md:grid-cols-2 gap-10">
+      <div className="rounded-t-full min-h-80 bg-cover bg-center" style={{backgroundImage:"url(https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=900&auto=format)"}}/>
+      <div className="self-center">
+        <h2 className="heading">Why choose WedPlan?</h2>
+        <p className="leading-7">Compare reviewed listings by location and price. Keep your requests together and see which vendors have confirmed your date.</p>
+        <h2 id="how-it-works" className="heading mt-10">How WedPlan works</h2>
+        {["Explore services near your venue.","Sign in and share your date and plans.","Track replies in My bookings."].map((step,i)=>
+          <p key={step} className="border-t border-rose-200 py-4"><span className="font-serif text-rose-800 mr-4">0{i+1}</span>{step}</p>)}
+      </div>
+    </section>
   </main>
 }
