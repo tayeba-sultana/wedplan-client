@@ -31,13 +31,13 @@ export function DashboardShell({
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-700">{roleLabel} dashboard</p>
             <h1 className="mt-2 font-serif text-3xl font-semibold text-stone-800 sm:text-4xl">{title}</h1>
-            <p className="mt-2 text-stone-600">{subtitle}</p>
+            <p className="mt-2 wrap-anywhere text-stone-600">{subtitle}</p>
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+        <div className="grid gap-6 grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)]">
           <aside className="min-w-0 lg:sticky lg:top-20 rounded-2xl border border-rose-100/80 bg-white/75 p-4 shadow-sm h-fit">
-            <nav className="flex flex-row gap-2 overflow-x-auto lg:flex-col">
+            <nav className="flex flex-wrap gap-2 lg:flex-col">
               {nav.map((item) => {
                 const Icon = icons[item.icon];
                 return (

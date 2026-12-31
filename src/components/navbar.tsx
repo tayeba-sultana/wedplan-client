@@ -73,7 +73,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {navLinks.map((l) => (
             <Link
               key={l.href}
@@ -87,7 +87,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           {isPending ? (
             <div className="h-9 w-24 animate-pulse rounded-full bg-rose-100/70" />
           ) : user ? (
@@ -127,18 +127,14 @@ export function Navbar() {
             </DropdownMenu>
           ) : (
             <>
-              <Link href="/sign-in">
-                <Button variant="ghost" size="sm">Sign in</Button>
-              </Link>
-              <Link href="/sign-up">
-                <Button size="sm">Get started</Button>
-              </Link>
+              <Button asChild variant="ghost" size="sm"><Link href="/sign-in">Sign in</Link></Button>
+              <Button asChild size="sm"><Link href="/sign-up">Get started</Link></Button>
             </>
           )}
         </div>
 
         <button
-          className="inline-flex items-center justify-center rounded-md p-2 text-stone-700 md:hidden"
+          className="inline-flex items-center justify-center size-11 rounded-md text-stone-700 lg:hidden"
           onClick={() => setMobileOpen((v) => !v)}
           aria-expanded={mobileOpen} aria-label="Toggle menu"
         >
@@ -147,14 +143,14 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-rose-100 bg-ivory px-4 py-4 md:hidden">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-rose-100 bg-ivory px-4 py-4 lg:hidden">
           <nav className="flex flex-col gap-3">
             {navLinks.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-sm text-stone-700 hover:text-rose-800"
+                className="py-2 text-sm text-stone-700 hover:text-rose-800"
               >
                 {l.label}
               </Link>
@@ -173,11 +169,9 @@ export function Navbar() {
                     <p className="truncate text-xs text-stone-500">{user.email}</p>
                   </div>
                 </div>
-                <Link href={dashboardHref} onClick={() => setMobileOpen(false)}>
-                  <Button variant="outline" className="w-full justify-start">
-                    <LayoutDashboard className="h-4 w-4" /> Dashboard
-                  </Button>
-                </Link>
+                <Button asChild variant="outline" className="w-full justify-start">
+                  <Link href={dashboardHref} onClick={() => setMobileOpen(false)}><LayoutDashboard className="h-4 w-4" /> Dashboard</Link>
+                </Button>
                 <Link className="px-4 py-2 text-sm" href="/profile" onClick={()=>setMobileOpen(false)}>Profile settings</Link>
                 <Button variant="ghost" className="w-full justify-start text-rose-800" onClick={handleLogout} disabled={loggingOut}>
                   <LogOut className="h-4 w-4" /> {loggingOut ? "Signing out..." : "Sign out"}
@@ -185,12 +179,8 @@ export function Navbar() {
               </>
             ) : (
               <>
-                <Link href="/sign-in" onClick={() => setMobileOpen(false)}>
-                  <Button variant="outline" className="w-full">Sign in</Button>
-                </Link>
-                <Link href="/sign-up" onClick={() => setMobileOpen(false)}>
-                  <Button className="w-full">Get started</Button>
-                </Link>
+                <Button asChild variant="outline" className="w-full"><Link href="/sign-in" onClick={() => setMobileOpen(false)}>Sign in</Link></Button>
+                <Button asChild className="w-full"><Link href="/sign-up" onClick={() => setMobileOpen(false)}>Get started</Link></Button>
               </>
             )}
           </div>

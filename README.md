@@ -42,6 +42,10 @@ The protected payment return page checks the API for the matching paid subscript
 - **Authentication** — Better Auth with email/password, Google OAuth, the JWT plugin and a MongoDB adapter.
 - **Data** — The Next.js server reads account data from MongoDB. The browser calls the [Express API](https://github.com/tayeba-sultana/wedplan-server/blob/main/API.md) for catalog, booking, profile, moderation and subscription operations.
 
+### Interface and accessibility
+
+The [shadcn configuration](components.json) maps components to [src/components/ui](src/components/ui). The [shadcn Skeleton](https://ui.shadcn.com/docs/components/skeleton) provides route and API loading states. Buttons and inputs retain the WedPlan theme. The homepage loads [Motion](https://motion.dev/docs/inview) from a pinned CDN version and reveals the hero, category links and featured services as they enter the viewport. Reduced-motion preferences skip these effects. Content remains visible without the animation script.
+
 ## Local development
 
 Use Node.js 24 and npm. Set up the [server](https://github.com/tayeba-sultana/wedplan-server#local-development) alongside this project. Both processes must use the same MongoDB database.

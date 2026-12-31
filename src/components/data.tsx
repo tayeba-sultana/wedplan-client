@@ -1,6 +1,7 @@
 "use client"
 import {useEffect,useState} from "react"
 import {apiFetch} from "@/lib/api"
+import {Skeleton} from "@/components/ui/skeleton"
 import {Button} from "./ui/button"
 import {toast} from "sonner"
 
@@ -23,7 +24,7 @@ export function Resource<T>({path,children}:{path:string,children:(data:T,reload
     request<T>(path).then(data=>{if(current)set({key,data})},err=>{if(current)set({key,error:err.message})})
     return ()=>{current=false}
   },[path,key])
-  if(state?.key!==key)return <div role="status" className="panel animate-pulse">Loading…</div>
+  if(state?.key!==key)return <Skeleton role="status" className="rounded-2xl p-5">Loading...</Skeleton>
   if(!state.data)return <div role="alert" className="panel">{state.error} <Button onClick={reload}>Retry</Button></div>
   return children(state.data,reload)
 }
@@ -42,7 +43,7 @@ export function useSave(){
 
 export type Pagination={page:number,totalPages:number,total:number}
 export function Pager({info,go}:{info:Pagination,go:(page:number)=>void}){
-  return info.totalPages>1||info.page>1?<div className="flex justify-center gap-3 items-center my-6">
+  return info.totalPages>1||info.page>1?<div className="flex flex-wrap justify-center gap-3 items-center my-6">
     <Button variant="outline" disabled={info.page<=1} onClick={()=>go(info.page-1)}>Previous</Button>
     {info.page} / {info.totalPages}
     <Button disabled={info.page>=info.totalPages} onClick={()=>go(info.page+1)}>Next</Button>
