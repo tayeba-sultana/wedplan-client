@@ -40,6 +40,9 @@ export async function apiFetch<T = unknown>(
   const publicRead = (!init.method || init.method === "GET") &&
     (endpoint === "/api/services" || endpoint === "/api/services/categories");
   const token = publicRead ? null : await getAccessToken();
+  if (!token && endpoint === "/api/uploads/image") {
+    return { ok: false, status: 401, error: "Sign in again before uploading an image." };
+  }
   const headers = new Headers(init.headers || {});
   headers.set("Accept", "application/json");
   if (init.body && !(init.body instanceof FormData) && !headers.has("Content-Type")) {

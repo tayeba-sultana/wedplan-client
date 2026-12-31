@@ -1,5 +1,6 @@
 "use client"
 import {useState} from "react"
+import {ImagePicker,ImagePreview,useImageUpload} from "../image-picker"
 import {Button} from "../ui/button"
 import {type Service} from "../catalog"
 import {categories,categoryLabel} from "../categories"
@@ -8,10 +9,13 @@ import {request,useSave} from "../data"
 export function Editor({service,close,done}:{service?:Service,close:()=>void,done:()=>void}){
   const {busy,save}=useSave()
   const [images,setImages]=useState(service?.images.join("\n")||"")
+  const {upload,uploading}=useImageUpload()
+  const urls=images.split("\n").map(url=>url.trim()).filter(Boolean)
   return <form className="panel fields" onSubmit={event=>{
     event.preventDefault()
+    if(uploading)return
     const fields=Object.fromEntries(new FormData(event.currentTarget))
-    const body={...fields,currency:"BDT",price:Number(fields.price),images:images.split("\n").map(url=>url.trim()).filter(Boolean)}
+    const body={...fields,currency:"BDT",price:Number(fields.price),images:urls}
     save(()=>request(service?"vendor/services/"+service.id:"vendor/services",service?"PATCH":"POST",body),
       service?"Changes saved":"Submitted for review",done)
   }}>
@@ -27,25 +31,25 @@ export function Editor({service,close,done}:{service?:Service,close:()=>void,don
     <label>Location<input required name="location" minLength={2} maxLength={200} defaultValue={service?.location}/></label>
     <label>Summary<textarea name="shortDescription" maxLength={300} defaultValue={service?.shortDescription}/></label>
     <label>Description<textarea required rows={5} minLength={10} maxLength={5000} name="description" defaultValue={service?.description}/></label>
-    <label>Upload a photo (up to 5 MB)
-      <input type="file" disabled={busy} accept="image/jpeg,image/png,image/webp,image/gif" onChange={event=>{
-        const file=event.target.files?.[0]
-        event.target.value=""
-        if(!file)return
-        const form=new FormData()
-        form.set("image",file)
-        save(async()=>{
-          if(file.size>5*1024*1024)throw Error("Choose a file up to 5 MB.")
-          if(images.trim().split("\n").length>=10)throw Error("Remove an image first.")
-          const {url}=await request<{url:string}>("uploads/image","POST",form)
-          setImages(old=>[old.trim(),url].filter(Boolean).join("\n"))
-        },"Photo uploaded",()=>{})
+    <fieldset className="grid gap-3">
+      <legend className="mb-2">Service images ({urls.length}/10)</legend>
+      <div className="flex flex-wrap gap-3">
+        {urls.map((src,index)=><div key={index} className="grid justify-items-center">
+          <ImagePreview src={src} alt={"Service image "+(index+1)}/>
+          <Button type="button" variant="ghost" size="sm" disabled={busy||uploading}
+            aria-label={"Remove image "+(index+1)}
+            onClick={()=>setImages(urls.filter((_,i)=>i!==index).join("\n"))}>Remove</Button>
+        </div>)}
+      </div>
+      <ImagePicker disabled={busy||urls.length>=10} uploading={uploading} onChoose={async file=>{
+        const url=await upload(file)
+        setImages([...urls,url].join("\n"))
       }}/>
-    </label>
-    <label>Image URLs (one per line, up to ten)<textarea required value={images} onChange={e=>setImages(e.target.value)}/></label>
+    </fieldset>
+    <label>Image URLs (one per line, up to ten)<textarea required readOnly={busy||uploading} value={images} onChange={e=>setImages(e.target.value)}/></label>
     <div className="actions">
-      <Button disabled={busy}>{busy?"Saving…":"Save service"}</Button>
-      <Button disabled={busy} type="button" variant="outline" onClick={close}>Cancel</Button>
+      <Button disabled={busy||uploading}>{busy?"Saving…":"Save service"}</Button>
+      <Button type="button" disabled={busy||uploading} variant="outline" onClick={close}>Cancel</Button>
     </div>
   </form>
 }

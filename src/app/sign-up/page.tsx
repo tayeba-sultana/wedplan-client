@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, Loader2, Mail, Lock, User, Building2, Image as ImageIcon } from "lucide-react";
 import { toast } from "sonner";
+import { ImagePicker, useImageUpload } from "@/components/image-picker";
+import { request } from "@/components/data";
 import { authClient } from "@/lib/auth-client";
 import { validatePassword, getDashboardPath } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -34,6 +36,8 @@ function SignUpForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [image, setImage] = useState("");
+  const [photo, setPhoto] = useState<File>();
+  const { upload, uploading } = useImageUpload();
   const [role, setRole] = useState<Role>(initialRole);
   const [businessName, setBusinessName] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -58,7 +62,7 @@ function SignUpForm() {
     if (!validate()) return;
     setLoading(true);
     try {
-      const { error } = await authClient.signUp.email({
+      const { data: account, error } = await authClient.signUp.email({
         name: name.trim(),
         email: email.trim().toLowerCase(),
         password,
@@ -82,6 +86,21 @@ function SignUpForm() {
         router.push("/select-role");
         router.refresh();
         return;
+      }
+
+      if (photo) {
+        try {
+          const { data: session } = await authClient.getSession();
+          if (!account?.user.id || session?.user.id !== account.user.id) {
+            throw Error("Sign in to add your photo.");
+          }
+          const url = await upload(photo);
+          await request("profile", "PATCH", { image: url });
+          toast.success("Profile photo saved.");
+        } catch (error) {
+          const message = error instanceof Error ? error.message : "Photo upload failed.";
+          toast.error(message + " Your account is ready. Retry in Profile Settings.");
+        }
       }
 
       toast.success("Welcome to WedPlan! Your account is ready.");
@@ -183,10 +202,14 @@ function SignUpForm() {
           )}
 
           <div className="space-y-1.5">
+            <p className="text-sm font-medium">Profile photo (optional for email signup)</p>
+            <ImagePicker deferred disabled={loading || googleLoading} uploading={uploading}
+              onChoose={file => { setPhoto(file); setImage(""); }}
+              onClear={() => setPhoto(undefined)} />
             <Label htmlFor="image">Profile image URL <span className="font-normal text-stone-400">(optional)</span></Label>
             <div className="input-icon-wrap">
               <ImageIcon className="input-icon h-4 w-4" />
-              <Input id="image" type="url" value={image} onChange={(e) => setImage(e.target.value)} placeholder="https://..." />
+              <Input disabled={!!photo || loading || googleLoading} id="image" type="url" value={image} onChange={(e) => setImage(e.target.value)} placeholder="https://..." />
             </div>
           </div>
 
