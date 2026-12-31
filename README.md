@@ -34,7 +34,12 @@ The image picker previews JPEG, PNG, WebP and GIF files up to 5 MB each. Profile
 
 The protected payment return page checks the API for the matching paid subscription. When Premium expires, the three oldest active services stay published and additional listings are paused.
 
-**Testing scope.** Checkout is a sandbox demonstration for vendor subscriptions. The server tests use simulated Checkout responses and signed event fixtures. An end-to-end Stripe sandbox payment has not been verified with authorized credentials.
+**Testing scope.** Checkout operates exclusively in Stripe
+sandbox mode. A BDT 500 monthly test payment was completed
+successfully, and payment verification, Premium activation,
+subscription expiration and transaction recording were
+confirmed on the deployed application. No real money
+was charged.
 
 ## Technology
 
