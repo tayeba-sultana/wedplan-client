@@ -1,3 +1,4 @@
+import {Featured} from "@/components/catalog"
 import {Categories} from "@/components/categories"
 import Link from "next/link"
 import {ArrowRight} from "lucide-react"
@@ -19,5 +20,6 @@ export default function Home(){
       <Reveal/>
     </section>
     <Categories/>
+    <Featured/>
   </main>
 }

@@ -1,0 +1,37 @@
+"use client"
+import Link from "next/link"
+import Image from "next/image"
+import {Resource,type Pagination} from "./data"
+
+export type Service={
+  id:string,name:string,category:string,price:number,location:string,images:string[],
+  description:string,shortDescription?:string,status:string,isActive:boolean,
+  vendor?:{name:string,businessName:string}|null
+}
+export type Catalog={services:Omit<Service,"description">[],pagination:Pagination}
+export const price=(value:number)=>"$"+value.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:2})
+
+export function Cards({services}:Pick<Catalog,"services">){
+  if(!services.length)return <p className="panel">No services found. Try another category or location.</p>
+  return <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {services.map(s=><Link key={s.id} href={"/services/"+s.id} className="group overflow-hidden rounded-2xl bg-white shadow-sm">
+      <div className="relative aspect-[4/3] overflow-hidden bg-blush">
+        <Image unoptimized fill src={s.images[0]} alt={s.name} className="object-cover motion-safe:transition-transform duration-500 group-hover:scale-105"/>
+      </div>
+      <div className="p-5 break-words">
+        <p className="eyebrow">{s.category}</p>
+        <h3 className="font-serif text-xl mb-3">{s.name}</h3>
+        <div className="flex justify-between gap-2 text-sm"><span>{s.location}</span><strong className="text-rose-800">{price(s.price)}</strong></div>
+      </div>
+    </Link>)}
+  </div>
+}
+
+export function Featured(){
+  return <section id="services" className="bg-sage-100 py-16"><div className="wrap">
+    <p className="eyebrow">Fresh inspiration</p>
+    <h2 className="heading">Featured services</h2>
+    <Resource<Catalog> path="services?limit=6">{data=><Cards services={data.services}/>}</Resource>
+    <Link href="/services" className="block text-center text-rose-800 mt-8 underline underline-offset-4">Browse all services</Link>
+  </div></section>
+}
