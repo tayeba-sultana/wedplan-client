@@ -14,7 +14,7 @@ export function Moderation(){
       return <article key={s.id} className="panel">
         <p className="eyebrow">{s.status} · {s.isActive?"Active":"Inactive"}</p>
         <Link href={"/services/"+s.id} className="font-serif text-2xl underline">{s.name}</Link>
-        <p>{s.vendor?.businessName||s.vendor?.name} · {price(s.price)} · {s.location}</p>
+        <p>{s.vendor?.businessName||s.vendor?.name} · {price(s)} · {s.location}</p>
         <div className="actions">
           {["approved","rejected"].filter(status=>s.status!==status).map(status=>
             <Button key={status} disabled={busy} variant={status==="approved"?"default":"secondary"} onClick={()=>

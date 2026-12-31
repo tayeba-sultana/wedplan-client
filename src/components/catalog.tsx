@@ -5,24 +5,28 @@ import Image from "next/image"
 import {Resource,type Pagination} from "./data"
 
 export type Service={
-  id:string,name:string,category:string,price:number,location:string,images:string[],
+  id:string,name:string,category:string,price:number,currency?:string,location:string,images:string[],
   description:string,shortDescription?:string,status:string,isActive:boolean,
   vendor?:{name:string,businessName:string}|null
 }
 export type Catalog={services:Omit<Service,"description">[],pagination:Pagination}
-export const price=(value:number)=>"$"+value.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:2})
+const taka = new Intl.NumberFormat("en-BD", {maximumFractionDigits:2})
+export const price = ({price, currency}: {price:number,currency?:string}) =>
+  currency === "BDT" ? "৳"+taka.format(price) : "BDT quote on request"
 
 export function Cards({services}:Pick<Catalog,"services">){
   if(!services.length)return <p className="panel">No services found. Try another category or location.</p>
   return <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
     {services.map(s=><Link key={s.id} href={"/services/"+s.id} className="group overflow-hidden rounded-2xl bg-white shadow-sm">
       <div className="relative aspect-[4/3] overflow-hidden bg-blush">
-        <Image unoptimized fill src={s.images[0]} alt={s.name} className="object-cover motion-safe:transition-transform duration-500 group-hover:scale-105"/>
+        <Image unoptimized fill src={s.images[0]} alt={s.name}
+          style={s.images[0]==="/weddings/photography.webp"?{objectPosition:"70% center"}:undefined}
+          className="object-cover motion-safe:transition-transform duration-500 group-hover:scale-105"/>
       </div>
       <div className="p-5 break-words">
         <p className="eyebrow">{categoryLabel(s.category)}</p>
         <h3 className="font-serif text-xl mb-3">{s.name}</h3>
-        <div className="flex justify-between gap-2 text-sm"><span>{s.location}</span><strong className="text-rose-800">{price(s.price)}</strong></div>
+        <div className="flex justify-between gap-2 text-sm"><span>{s.location}</span><strong className="text-rose-800">{price(s)}</strong></div>
       </div>
     </Link>)}
   </div>

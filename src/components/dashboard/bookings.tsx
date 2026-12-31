@@ -6,7 +6,7 @@ import {price} from "../catalog"
 type Booking={
   id:string,status:string,eventDate:string,eventLocation:string,message?:string,
   customer?:{name:string,email:string}|null,vendor?:{businessName:string,name:string}|null,
-  service?:{name:string,price:number}|null
+  service?:{name:string,price:number,currency?:string}|null
 }
 
 export function Bookings({vendor=false}:{vendor?:boolean}){
@@ -17,7 +17,7 @@ export function Bookings({vendor=false}:{vendor?:boolean}){
       {!bookings.length&&<p className="panel">No booking requests yet.</p>}
       {bookings.map(b=><article key={b.id} className="panel">
         <p className="eyebrow">{b.status}</p>
-        <h2 className="font-serif text-2xl">{b.service?b.service.name+" · "+price(b.service.price):"Service unavailable"}</h2>
+        <h2 className="font-serif text-2xl">{b.service?b.service.name+" · "+price(b.service):"Service unavailable"}</h2>
         <p>{b.eventDate.slice(0,10)} · {b.eventLocation}</p>
         <p>{vendor?[b.customer?.name,b.customer?.email].filter(Boolean).join(" · ")||"Customer unavailable":b.vendor?.businessName||b.vendor?.name}</p>
         <p>{b.message}</p>

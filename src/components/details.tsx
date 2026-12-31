@@ -16,7 +16,7 @@ export function Details({id,customer}:{id:string,customer:boolean}){
         <article className="space-y-5 min-w-0 break-words">
           <p className="eyebrow">{categoryLabel(s.category)} · {s.location}</p>
           <h1 className="heading">{s.name}</h1>
-          <p className="text-xl text-rose-800">{price(s.price)} · {s.vendor?.businessName||s.vendor?.name}</p>
+          <p className="text-xl text-rose-800">{price(s)} · {s.vendor?.businessName||s.vendor?.name}</p>
           <p className="whitespace-pre-wrap leading-7">{s.description}</p>
           {customer&&s.status==="approved"&&s.isActive&&<BookingForm id={s.id}/>}
           {!customer&&<p>Bookings are available to customers.</p>}

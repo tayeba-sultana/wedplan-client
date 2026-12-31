@@ -19,7 +19,7 @@ export function Listings(){
       {services.map(s=><article className="panel" key={s.id}>
         <p className="eyebrow">{s.status} · {s.isActive?"Active":"Inactive"}</p>
         <Link href={"/services/"+s.id} className="font-serif text-2xl hover:underline">{s.name}</Link>
-        <p>{categoryLabel(s.category)} · {s.location} · {price(s.price)}</p>
+        <p>{categoryLabel(s.category)} · {s.location} · {price(s)}</p>
         <div className="actions">
           <Button disabled={busy} variant="secondary" onClick={()=>{setEditing(s);window.scrollTo(0,0)}}>Edit</Button>
           {s.status==="approved"&&<Button disabled={busy} onClick={()=>

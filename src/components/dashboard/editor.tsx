@@ -11,7 +11,7 @@ export function Editor({service,close,done}:{service?:Service,close:()=>void,don
   return <form className="panel fields" onSubmit={event=>{
     event.preventDefault()
     const fields=Object.fromEntries(new FormData(event.currentTarget))
-    const body={...fields,price:Number(fields.price),images:images.split("\n").map(url=>url.trim()).filter(Boolean)}
+    const body={...fields,currency:"BDT",price:Number(fields.price),images:images.split("\n").map(url=>url.trim()).filter(Boolean)}
     save(()=>request(service?"vendor/services/"+service.id:"vendor/services",service?"PATCH":"POST",body),
       service?"Changes saved":"Submitted for review",done)
   }}>
@@ -21,7 +21,8 @@ export function Editor({service,close,done}:{service?:Service,close:()=>void,don
       <label>Category<select name="category" defaultValue={service?.category}>
         {Object.keys(categories).map(c=><option key={c} value={c}>{categoryLabel(c)}</option>)}
       </select></label>
-      <label>Price ($)<input type="number" required min="0" step="0.01" name="price" defaultValue={service?.price}/></label>
+      <label>Price (৳ BDT)<input type="number" required min="0" step="0.01" name="price" defaultValue={service?.currency==="BDT"?service.price:undefined}/>
+        {service && service.currency!=="BDT" && <small>Previous amount {service.price} {service.currency||"(legacy)"}. Enter a new BDT quote.</small>}</label>
     </div>
     <label>Location<input required name="location" minLength={2} maxLength={200} defaultValue={service?.location}/></label>
     <label>Summary<textarea name="shortDescription" maxLength={300} defaultValue={service?.shortDescription}/></label>
