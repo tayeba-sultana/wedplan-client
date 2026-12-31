@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Eye, EyeOff, Loader2, Mail, Lock, User, Building2, Image as ImageIcon } from "lucide-react";
+import { Eye, EyeOff, Loader2, Mail, Lock, User, Building2 } from "lucide-react";
 import { toast } from "sonner";
 import { ImagePicker, useImageUpload } from "@/components/image-picker";
 import { request } from "@/components/data";
@@ -35,7 +35,6 @@ function SignUpForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [image, setImage] = useState("");
   const [photo, setPhoto] = useState<File>();
   const { upload, uploading } = useImageUpload();
   const [role, setRole] = useState<Role>(initialRole);
@@ -66,7 +65,6 @@ function SignUpForm() {
         name: name.trim(),
         email: email.trim().toLowerCase(),
         password,
-        image: image.trim() || undefined,
         callbackURL: "/select-role",
       });
       if (error) {
@@ -204,13 +202,8 @@ function SignUpForm() {
           <div className="space-y-1.5">
             <p className="text-sm font-medium">Profile photo (optional for email signup)</p>
             <ImagePicker deferred disabled={loading || googleLoading} uploading={uploading}
-              onChoose={file => { setPhoto(file); setImage(""); }}
+              onChoose={setPhoto}
               onClear={() => setPhoto(undefined)} />
-            <Label htmlFor="image">Profile image URL <span className="font-normal text-stone-400">(optional)</span></Label>
-            <div className="input-icon-wrap">
-              <ImageIcon className="input-icon h-4 w-4" />
-              <Input disabled={!!photo || loading || googleLoading} id="image" type="url" value={image} onChange={(e) => setImage(e.target.value)} placeholder="https://..." />
-            </div>
           </div>
 
           <div className="space-y-1.5">

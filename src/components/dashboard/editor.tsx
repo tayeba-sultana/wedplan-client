@@ -8,14 +8,13 @@ import {request,useSave} from "../data"
 
 export function Editor({service,close,done}:{service?:Service,close:()=>void,done:()=>void}){
   const {busy,save}=useSave()
-  const [images,setImages]=useState(service?.images.join("\n")||"")
+  const [images,setImages]=useState<string[]>(service?.images ?? [])
   const {upload,uploading}=useImageUpload()
-  const urls=images.split("\n").map(url=>url.trim()).filter(Boolean)
   return <form className="panel fields" onSubmit={event=>{
     event.preventDefault()
-    if(uploading)return
+    if(uploading||!images.length)return
     const fields=Object.fromEntries(new FormData(event.currentTarget))
-    const body={...fields,currency:"BDT",price:Number(fields.price),images:urls}
+    const body={...fields,currency:"BDT",price:Number(fields.price),images}
     save(()=>request(service?"vendor/services/"+service.id:"vendor/services",service?"PATCH":"POST",body),
       service?"Changes saved":"Submitted for review",done)
   }}>
@@ -32,23 +31,23 @@ export function Editor({service,close,done}:{service?:Service,close:()=>void,don
     <label>Summary<textarea name="shortDescription" maxLength={300} defaultValue={service?.shortDescription}/></label>
     <label>Description<textarea required rows={5} minLength={10} maxLength={5000} name="description" defaultValue={service?.description}/></label>
     <fieldset className="grid gap-3">
-      <legend className="mb-2">Service images ({urls.length}/10)</legend>
+      <legend className="mb-2">Service images ({images.length}/10)</legend>
       <div className="flex flex-wrap gap-3">
-        {urls.map((src,index)=><div key={index} className="grid justify-items-center">
+        {images.map((src,index)=><div key={index} className="grid justify-items-center">
           <ImagePreview src={src} alt={"Service image "+(index+1)}/>
           <Button type="button" variant="ghost" size="sm" disabled={busy||uploading}
             aria-label={"Remove image "+(index+1)}
-            onClick={()=>setImages(urls.filter((_,i)=>i!==index).join("\n"))}>Remove</Button>
+            onClick={()=>setImages(images.filter((_,i)=>i!==index))}>Remove</Button>
         </div>)}
       </div>
-      <ImagePicker disabled={busy||urls.length>=10} uploading={uploading} onChoose={async file=>{
+      {!images.length && <p className="text-sm text-stone-600">Add at least one image to save this service.</p>}
+      <ImagePicker disabled={busy||images.length>=10} uploading={uploading} onChoose={async file=>{
         const url=await upload(file)
-        setImages([...urls,url].join("\n"))
+        setImages(current=>[...current,url])
       }}/>
     </fieldset>
-    <label>Image URLs (one per line, up to ten)<textarea required readOnly={busy||uploading} value={images} onChange={e=>setImages(e.target.value)}/></label>
     <div className="actions">
-      <Button disabled={busy||uploading}>{busy?"Saving…":"Save service"}</Button>
+      <Button disabled={busy||uploading||!images.length}>{busy?"Saving…":"Save service"}</Button>
       <Button type="button" disabled={busy||uploading} variant="outline" onClick={close}>Cancel</Button>
     </div>
   </form>

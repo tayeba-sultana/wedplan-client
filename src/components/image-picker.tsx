@@ -73,10 +73,10 @@ export function ImagePicker({disabled, uploading, onChoose, deferred, onClear}:P
     <div className="flex flex-wrap gap-2">
       <Button type="button" variant="outline" disabled={disabled || uploading} onClick={()=>input.current?.click()}>
         {uploading ? <Loader2 className="size-4 animate-spin"/> : <ImagePlus className="size-4"/>}
-        <span aria-live="polite">{uploading ? "Uploading..." : "Choose image"}</span>
+        <span aria-live="polite">{uploading ? "Uploading..." : "Choose Image"}</span>
       </Button>
       {preview && onClear && <Button type="button" variant="ghost" disabled={disabled}
-        onClick={()=>{setPreview(""); onClear()}}>Remove</Button>}
+        onClick={()=>{setPreview(""); onClear()}}>Remove Photo</Button>}
     </div>
     <p className="text-xs text-stone-500">JPEG, PNG, WebP or GIF up to 5 MB</p>
   </div>
