@@ -26,6 +26,21 @@ export function Editor({service,close,done}:{service?:Service,close:()=>void,don
     <label>Location<input required name="location" minLength={2} maxLength={200} defaultValue={service?.location}/></label>
     <label>Summary<textarea name="shortDescription" maxLength={300} defaultValue={service?.shortDescription}/></label>
     <label>Description<textarea required rows={5} minLength={10} maxLength={5000} name="description" defaultValue={service?.description}/></label>
+    <label>Upload a photo (up to 5 MB)
+      <input type="file" disabled={busy} accept="image/jpeg,image/png,image/webp,image/gif" onChange={event=>{
+        const file=event.target.files?.[0]
+        event.target.value=""
+        if(!file)return
+        const form=new FormData()
+        form.set("image",file)
+        save(async()=>{
+          if(file.size>5*1024*1024)throw Error("Choose a file up to 5 MB.")
+          if(images.trim().split("\n").length>=10)throw Error("Remove an image first.")
+          const {url}=await request<{url:string}>("uploads/image","POST",form)
+          setImages(old=>[old.trim(),url].filter(Boolean).join("\n"))
+        },"Photo uploaded",()=>{})
+      }}/>
+    </label>
     <label>Image URLs (one per line, up to ten)<textarea required value={images} onChange={e=>setImages(e.target.value)}/></label>
     <div className="actions">
       <Button disabled={busy}>{busy?"Saving…":"Save service"}</Button>
