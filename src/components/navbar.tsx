@@ -178,6 +178,7 @@ export function Navbar() {
                     <LayoutDashboard className="h-4 w-4" /> Dashboard
                   </Button>
                 </Link>
+                <Link className="px-4 py-2 text-sm" href="/profile" onClick={()=>setMobileOpen(false)}>Profile settings</Link>
                 <Button variant="ghost" className="w-full justify-start text-rose-800" onClick={handleLogout} disabled={loggingOut}>
                   <LogOut className="h-4 w-4" /> {loggingOut ? "Signing out..." : "Sign out"}
                 </Button>
@@ -198,4 +199,3 @@ export function Navbar() {
     </header>
   );
 }
-

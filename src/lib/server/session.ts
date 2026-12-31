@@ -65,5 +65,3 @@ export async function requireRole(role: AppUser["role"]): Promise<AppUser> {
   }
   return user;
 }
-
-

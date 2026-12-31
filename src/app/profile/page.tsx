@@ -22,7 +22,7 @@ export default async function ProfilePage() {
             { label: "Name", value: user.name },
             { label: "Email", value: user.email },
             { label: "Role", value: user.role },
-            { label: "Business name", value: user.businessName || "â€”" },
+            { label: "Business name", value: user.businessName || "—" },
             { label: "Subscription", value: user.subscriptionPlan },
             { label: "Account status", value: user.isBlocked ? "Blocked" : "Active" },
           ].map((item) => (
@@ -39,4 +39,3 @@ export default async function ProfilePage() {
     <ProfileForm profile={user} vendor={user.role==="vendor"}/></DashboardShell>
   );
 }
-
