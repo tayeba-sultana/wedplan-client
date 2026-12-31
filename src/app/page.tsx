@@ -13,7 +13,7 @@ export default function Home(){
         <Reveal id="intro" className="max-w-xl">
           <p className="uppercase tracking-[.28em] text-xs">Wedding services · WedPlan</p>
           <h1 className="font-serif text-5xl sm:text-7xl leading-[1.1] my-6">Your wedding,<br/><i className="text-blush">your way.</i></h1>
-          <p className="max-w-sm mb-8 text-lg">Find the people who’ll bring your celebration to life, from the first look to the last dance.</p>
+          <p className="max-w-sm mb-8 text-lg">Find the people who’ll bring your celebration to life, from the first look to the final moment.</p>
           <Button asChild size="lg" className="bg-ivory text-rose-900 hover:bg-blush"><Link href="/services">Explore services <ArrowRight size={18}/></Link></Button>
         </Reveal>
       </div>
