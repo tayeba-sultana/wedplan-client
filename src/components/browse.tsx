@@ -4,7 +4,7 @@ import Link from "next/link"
 import {Button} from "./ui/button"
 import {Pager,Resource} from "./data"
 import {Cards,type Catalog} from "./catalog"
-import {categories} from "./categories"
+import {categories,categoryLabel} from "./categories"
 
 export function Browse({query}:{query:string}){
   const router=useRouter()
@@ -12,10 +12,10 @@ export function Browse({query}:{query:string}){
   return <main className="wrap py-12">
     <p className="eyebrow">The vendor directory</p><h1 className="heading">Browse services</h1>
     <form action="/services" className="fields mb-8 sm:grid-cols-2 lg:grid-cols-5 items-end">
-      <label>Search<input name="search" placeholder="Flowers, music…" defaultValue={params.get("search")||""}/></label>
+      <label>Search<input name="search" placeholder="Flowers, fashion…" defaultValue={params.get("search")||""}/></label>
       <label>Category<select name="category" defaultValue={params.get("category")||""}>
         <option value="">All categories</option>
-        {Object.keys(categories).map(c=><option key={c} value={c}>{c[0].toUpperCase()+c.slice(1)}</option>)}
+        {Object.keys(categories).map(c=><option key={c} value={c}>{categoryLabel(c)}</option>)}
       </select></label>
       <label>Location<input name="location" placeholder="City or area" defaultValue={params.get("location")||""}/></label>
       <label>Sort by<select name="sort" defaultValue={params.get("sort")||""}>

@@ -1,4 +1,5 @@
 "use client"
+import {categoryLabel} from "../categories"
 import {useState} from "react"
 import {Editor} from "./editor"
 import Link from "next/link"
@@ -18,7 +19,7 @@ export function Listings(){
       {services.map(s=><article className="panel" key={s.id}>
         <p className="eyebrow">{s.status} · {s.isActive?"Active":"Inactive"}</p>
         <Link href={"/services/"+s.id} className="font-serif text-2xl hover:underline">{s.name}</Link>
-        <p>{s.category} · {s.location} · {price(s.price)}</p>
+        <p>{categoryLabel(s.category)} · {s.location} · {price(s.price)}</p>
         <div className="actions">
           <Button disabled={busy} variant="secondary" onClick={()=>{setEditing(s);window.scrollTo(0,0)}}>Edit</Button>
           {s.status==="approved"&&<Button disabled={busy} onClick={()=>

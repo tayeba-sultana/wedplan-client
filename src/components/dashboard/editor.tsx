@@ -2,7 +2,7 @@
 import {useState} from "react"
 import {Button} from "../ui/button"
 import {type Service} from "../catalog"
-import {categories} from "../categories"
+import {categories,categoryLabel} from "../categories"
 import {request,useSave} from "../data"
 
 export function Editor({service,close,done}:{service?:Service,close:()=>void,done:()=>void}){
@@ -19,7 +19,7 @@ export function Editor({service,close,done}:{service?:Service,close:()=>void,don
     <label>Name<input name="name" required minLength={2} maxLength={120} defaultValue={service?.name}/></label>
     <div className="fields sm:grid-cols-2">
       <label>Category<select name="category" defaultValue={service?.category}>
-        {Object.keys(categories).map(c=><option key={c}>{c}</option>)}
+        {Object.keys(categories).map(c=><option key={c} value={c}>{categoryLabel(c)}</option>)}
       </select></label>
       <label>Price ($)<input type="number" required min="0" step="0.01" name="price" defaultValue={service?.price}/></label>
     </div>

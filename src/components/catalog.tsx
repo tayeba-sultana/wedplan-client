@@ -1,4 +1,5 @@
 "use client"
+import {categoryLabel} from "./categories"
 import Link from "next/link"
 import Image from "next/image"
 import {Resource,type Pagination} from "./data"
@@ -19,7 +20,7 @@ export function Cards({services}:Pick<Catalog,"services">){
         <Image unoptimized fill src={s.images[0]} alt={s.name} className="object-cover motion-safe:transition-transform duration-500 group-hover:scale-105"/>
       </div>
       <div className="p-5 break-words">
-        <p className="eyebrow">{s.category}</p>
+        <p className="eyebrow">{categoryLabel(s.category)}</p>
         <h3 className="font-serif text-xl mb-3">{s.name}</h3>
         <div className="flex justify-between gap-2 text-sm"><span>{s.location}</span><strong className="text-rose-800">{price(s.price)}</strong></div>
       </div>

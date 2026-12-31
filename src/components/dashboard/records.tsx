@@ -1,4 +1,5 @@
 "use client"
+import {categoryLabel} from "../categories"
 import {useState} from "react"
 import {Resource,Pager,type Pagination} from "../data"
 import {Button} from "../ui/button"
@@ -19,7 +20,7 @@ export function Records<T,K extends string>({name,filters,children}:{
       <label>Search<input name="search" type="search" placeholder={"Search "+name}/></label>
       {Object.entries(filters).map(([key,values])=><label className="capitalize" key={key}>{key}
         {values.length?<select name={key}><option value="">All</option>
-          {values.map(value=><option key={value}>{value}</option>)}
+          {values.map(value=><option key={value} value={value}>{key==="category"?categoryLabel(value):value}</option>)}
         </select>:<input name={key}/>}
       </label>)}
       <Button>Apply filters</Button>
