@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf7f2;
+  --foreground: #3d2f2f;
+  --ivory: #fbf7f2;
+  --blush: #f3e3df;
+  --sage: #dce7dd;
+  --sage-deep: #8fa696;
+  --rose: #b86b77;
+  --rose-deep: #8f3f52;
+  --gold: #c8a97a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ivory: var(--ivory);
+  --color-blush: var(--blush);
+  --color-sage-100: #eef4ef;
+  --color-sage-200: #dce7dd;
+  --color-sage-300: #c4d6c8;
+  --color-sage-500: #8fa696;
+  --color-rose-50: #fbf3f4;
+  --color-rose-100: #f3e3df;
+  --color-rose-200: #e8ccd2;
+  --color-rose-300: #d9aeb8;
+  --color-rose-700: #a85062;
+  --color-rose-800: #8f3f52;
+  --color-rose-900: #5a2d36;
+  --color-stone-800: #3d2f2f;
+  --color-stone-700: #5a4a4a;
+  --color-stone-500: #7a6a6a;
+  --color-stone-400: #a89a96;
+  --font-serif: var(--font-playfair), "Georgia", serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* soft floral-ish background */
+.wedplan-hero-bg {
+  background-color: #fbf7f2;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 10% 10%, rgba(243, 227, 223, 0.9) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 20%, rgba(220, 231, 221, 0.8) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(243, 227, 223, 0.6) 0%, transparent 60%);
+}
+
+.input-icon-wrap {
+  position: relative;
+}
+.input-icon-wrap .input-icon {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a89a96;
+  pointer-events: none;
+}
+.input-icon-wrap input {
+  padding-left: 2.5rem;
 }
