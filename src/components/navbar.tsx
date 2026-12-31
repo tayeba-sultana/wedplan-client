@@ -57,7 +57,7 @@ export function Navbar() {
 
   const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/#services", label: "Services" },
+    { href: "/services", label: "Services" }, { href: "/#categories", label: "Categories" },
     { href: "/#how-it-works", label: "How it works" },
   ];
 
@@ -140,7 +140,7 @@ export function Navbar() {
         <button
           className="inline-flex items-center justify-center rounded-md p-2 text-stone-700 md:hidden"
           onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Toggle menu"
+          aria-expanded={mobileOpen} aria-label="Toggle menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -198,3 +198,4 @@ export function Navbar() {
     </header>
   );
 }
+
