@@ -1,3 +1,4 @@
+import {Footer} from "@/components/footer"
 import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
@@ -25,8 +26,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col bg-ivory text-stone-800 antialiased">
         <Navbar />
         <div className="flex-1 flex flex-col">{children}</div>
-        <Toaster position="top-center" richColors toastOptions={{ style: { fontFamily: "var(--font-dm-sans)" } }} />
+        <Footer /> <Toaster position="top-center" richColors toastOptions={{ style: { fontFamily: "var(--font-dm-sans)" } }} />
       </body>
     </html>
   );
 }
+
