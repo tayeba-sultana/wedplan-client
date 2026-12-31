@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CalendarHeart, LayoutDashboard, Store, Shield, UserCircle } from "lucide-react";
 
-type NavItem = { href: string; label: string; icon: "dashboard" | "bookings" | "vendor" | "admin" | "profile" };
+type NavItem = { active?: boolean; href: string; label: string; icon: "dashboard" | "bookings" | "vendor" | "admin" | "profile" };
 
 const icons = {
   dashboard: LayoutDashboard,
@@ -36,15 +36,15 @@ export function DashboardShell({
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
-          <aside className="rounded-2xl border border-rose-100/80 bg-white/75 p-4 shadow-sm h-fit">
+          <aside className="min-w-0 lg:sticky lg:top-20 rounded-2xl border border-rose-100/80 bg-white/75 p-4 shadow-sm h-fit">
             <nav className="flex flex-row gap-2 overflow-x-auto lg:flex-col">
               {nav.map((item) => {
                 const Icon = icons[item.icon];
                 return (
                   <Link
-                    key={item.href}
+                    aria-current={item.active?"page":undefined} key={item.href}
                     href={item.href}
-                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-stone-700 hover:bg-rose-50 hover:text-rose-900 whitespace-nowrap"
+                    className="aria-[current=page]:bg-blush flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-stone-700 hover:bg-rose-50 hover:text-rose-900 whitespace-nowrap"
                   >
                     <Icon className="h-4 w-4 text-rose-700" />
                     {item.label}
@@ -59,3 +59,4 @@ export function DashboardShell({
     </main>
   );
 }
+
