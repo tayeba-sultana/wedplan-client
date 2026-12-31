@@ -26,8 +26,10 @@ export function Cards({services}:Pick<Catalog,"services">){
       </div>
       <div className="p-5 break-words">
         <p className="eyebrow">{categoryLabel(s.category)} {s.vendor?.subscriptionPlan==="premium" && <PremiumBadge/>}</p>
-        <h3 className="font-serif text-xl mb-3">{s.name}</h3>
+        <h3 className="font-serif text-xl">{s.name}</h3>
+        <p className="mt-1 mb-3 text-sm text-stone-600">{s.vendor?.businessName || s.vendor?.name || "Vendor unavailable"}</p>
         <div className="flex justify-between gap-2 text-sm"><span>{s.location}</span><strong className="text-rose-800">{price(s)}</strong></div>
+        <span className="mt-4 inline-block text-sm font-semibold text-rose-800 group-hover:underline">View Details <span aria-hidden="true">→</span></span>
       </div>
     </Link>)}
   </div>
