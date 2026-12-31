@@ -43,9 +43,9 @@ export async function getCurrentUser(): Promise<AppUser | null> {
   };
 }
 
-export async function requireUser(): Promise<AppUser> {
+export async function requireUser(returnTo?:string): Promise<AppUser> {
   const user = await getCurrentUser();
-  if (!user) redirect("/sign-in");
+  if (!user) redirect(returnTo ? "/sign-in?callbackUrl="+encodeURIComponent(returnTo) : "/sign-in");
   if (user.isBlocked) redirect("/blocked");
   if (!user.roleSelected) redirect("/select-role");
   return user;
@@ -65,3 +65,4 @@ export async function requireRole(role: AppUser["role"]): Promise<AppUser> {
   }
   return user;
 }
+
