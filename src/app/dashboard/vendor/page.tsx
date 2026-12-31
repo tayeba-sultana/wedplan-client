@@ -1,6 +1,7 @@
 import {requireRole} from "@/lib/server/session"
 import {DashboardShell} from "@/components/dashboard/shell"
 import {Overview} from "@/components/dashboard/overview"
+import {Listings} from "@/components/dashboard/listings"
 import {Bookings} from "@/components/dashboard/bookings"
 
 export default async function Page({searchParams}:{searchParams:Promise<{tab?:string}>}){
@@ -8,6 +9,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{tab?:st
   const {tab}=await searchParams
   const sections=[
     {key:"overview",label:"Overview",icon:"dashboard",view:<Overview role={user.role}/>},
+    {key:"services",label:"My services",icon:"vendor",view:<Listings/>},
     {key:"bookings",label:"Booking requests",icon:"bookings",view:<Bookings vendor/>},
   ] as const
   const current=sections.find(item=>item.key===tab)??sections[0]
