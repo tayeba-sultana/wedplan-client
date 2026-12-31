@@ -1,3 +1,4 @@
+import {ProfileForm} from "@/components/profile-form"
 import { requireUser } from "@/lib/server/session";
 import { DashboardShell } from "@/components/dashboard/shell";
 
@@ -21,7 +22,7 @@ export default async function ProfilePage() {
             { label: "Name", value: user.name },
             { label: "Email", value: user.email },
             { label: "Role", value: user.role },
-            { label: "Business name", value: user.businessName || "—" },
+            { label: "Business name", value: user.businessName || "â€”" },
             { label: "Subscription", value: user.subscriptionPlan },
             { label: "Account status", value: user.isBlocked ? "Blocked" : "Active" },
           ].map((item) => (
@@ -35,6 +36,7 @@ export default async function ProfilePage() {
           Role, blocked status, and subscription fields are server-owned and cannot be changed from public endpoints.
         </p>
       </div>
-    </DashboardShell>
+    <ProfileForm profile={user} vendor={user.role==="vendor"}/></DashboardShell>
   );
 }
+

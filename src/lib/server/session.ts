@@ -11,7 +11,7 @@ export type AppUser = {
   image?: string | null;
   role: "customer" | "vendor" | "admin";
   isBlocked: boolean;
-  businessName: string;
+  phone:string; location:string; bio:string; businessName: string;
   subscriptionPlan: string;
   subscriptionExpiresAt: Date | null;
   roleSelected: boolean;
@@ -36,7 +36,7 @@ export async function getCurrentUser(): Promise<AppUser | null> {
     image: (user.image as string | null) ?? null,
     role: ((user.role as AppUser["role"]) || "customer"),
     isBlocked: Boolean(user.isBlocked),
-    businessName: (user.businessName as string) || "",
+    phone:String(user.phone||""), location:String(user.location||""), bio:String(user.bio||""), businessName: (user.businessName as string) || "",
     subscriptionPlan: (user.subscriptionPlan as string) || "free",
     subscriptionExpiresAt: (user.subscriptionExpiresAt as Date | null) ?? null,
     roleSelected: Boolean(user.roleSelected),
@@ -65,4 +65,5 @@ export async function requireRole(role: AppUser["role"]): Promise<AppUser> {
   }
   return user;
 }
+
 
