@@ -17,16 +17,22 @@ export function Bookings({vendor=false}:{vendor?:boolean}){
       {!bookings.length&&<p className="panel">No booking requests yet.</p>}
       {bookings.map(b=><article key={b.id} className="panel">
         <p className="eyebrow">{b.status}</p>
-        <h2 className="font-serif text-2xl">{b.service?b.service.name+" · "+price(b.service.price):"Service unavailable"}</h2>
-        <p>{b.eventDate.slice(0,10)} · {b.eventLocation}</p>
-        <p>{vendor?b.customer?.name+" · "+(b.customer?.email||""):b.vendor?.businessName||b.vendor?.name}</p>
+        <h2 className="font-serif text-2xl">{b.service?b.service.name+" Â· "+price(b.service.price):"Service unavailable"}</h2>
+        <p>{b.eventDate.slice(0,10)} Â· {b.eventLocation}</p>
+        <p>{vendor?b.customer?.name+" Â· "+(b.customer?.email||""):b.vendor?.businessName||b.vendor?.name}</p>
         <p>{b.message}</p>
         {b.status==="pending"&&<div className="actions">
           {!vendor&&<Button disabled={busy} variant="outline" onClick={()=>{
             if(confirm("Cancel this booking request?"))save(()=>request(path+"/"+b.id+"/cancel","PATCH"),"Booking cancelled",reload)
           }}>Cancel request</Button>}
+          {vendor&&(["accepted","rejected"] as const).map(status=>
+            <Button key={status} disabled={busy} variant={status==="accepted"?"default":"outline"} onClick={()=>{
+              if(confirm(status==="accepted"?"Accept this booking?":"Reject this booking?"))
+                save(()=>request(path+"/"+b.id+"/status","PATCH",{status}),"Booking "+status,reload)
+            }}>{status==="accepted"?"Accept":"Reject"}</Button>)}
         </div>}
       </article>)}
     </div>
   }</Resource>
 }
+
