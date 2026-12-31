@@ -1,4 +1,5 @@
 "use client"
+import {PremiumBadge} from "./premium-badge"
 import {categoryLabel} from "./categories"
 import {BookingForm} from "./booking-form"
 import Image from "next/image"
@@ -14,7 +15,7 @@ export function Details({id,customer}:{id:string,customer:boolean}){
         <div className="space-y-4">{s.images.map((src,i)=>
           <Image key={i} unoptimized src={src} alt={s.name+" "+(i+1)} width={900} height={600} className="w-full rounded-2xl"/>)}</div>
         <article className="space-y-5 min-w-0 break-words">
-          <p className="eyebrow">{categoryLabel(s.category)} · {s.location}</p>
+          <p className="eyebrow">{categoryLabel(s.category)} {s.vendor?.subscriptionPlan==="premium" && <PremiumBadge/>} · {s.location}</p>
           <h1 className="heading">{s.name}</h1>
           <p className="text-xl text-rose-800">{price(s)} · {s.vendor?.businessName||s.vendor?.name}</p>
           <p className="whitespace-pre-wrap leading-7">{s.description}</p>

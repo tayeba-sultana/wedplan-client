@@ -46,7 +46,7 @@ export async function GET(request: Request) {
       role: user.role ?? "customer",
       isBlocked: Boolean(user.isBlocked),
       businessName: user.businessName ?? "",
-      subscriptionPlan: user.subscriptionPlan ?? "free",
+      subscriptionPlan: user.subscriptionPlan === "premium" && new Date(user.subscriptionExpiresAt as Date).getTime() > Date.now() ? "premium" : "free",
       subscriptionExpiresAt: user.subscriptionExpiresAt ?? null,
       roleSelected: Boolean(user.roleSelected),
       createdAt: user.createdAt ?? null,

@@ -15,7 +15,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{tab?:st
     {key:"plans",label:"Subscription",icon:"vendor",view:<Plans/>},
   ] as const
   const current=sections.find(item=>item.key===tab)??sections[0]
-  return <DashboardShell title={current.label} subtitle={"Welcome, "+(user.businessName||user.name)} roleLabel="Vendor"
+  return <DashboardShell title={current.label} subtitle={"Welcome, "+(user.businessName||user.name)} roleLabel={user.subscriptionPlan==="premium"?"Premium vendor":"Vendor"}
     nav={[...sections.map(({key,label,icon})=>({href:"/dashboard/vendor?tab="+key,label,icon,active:key===current.key})),
       {href:"/profile",label:"Profile settings",icon:"profile"}]}>
     {current.view}

@@ -37,7 +37,7 @@ export async function getCurrentUser(): Promise<AppUser | null> {
     role: ((user.role as AppUser["role"]) || "customer"),
     isBlocked: Boolean(user.isBlocked),
     phone:String(user.phone||""), location:String(user.location||""), bio:String(user.bio||""), businessName: (user.businessName as string) || "",
-    subscriptionPlan: (user.subscriptionPlan as string) || "free",
+    subscriptionPlan: user.subscriptionPlan === "premium" && new Date(user.subscriptionExpiresAt as Date).getTime() > Date.now() ? "premium" : "free",
     subscriptionExpiresAt: (user.subscriptionExpiresAt as Date | null) ?? null,
     roleSelected: Boolean(user.roleSelected),
   };

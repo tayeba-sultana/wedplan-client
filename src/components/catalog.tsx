@@ -1,4 +1,5 @@
 "use client"
+import {PremiumBadge} from "./premium-badge"
 import {categoryLabel} from "./categories"
 import Link from "next/link"
 import Image from "next/image"
@@ -7,7 +8,7 @@ import {Resource,type Pagination} from "./data"
 export type Service={
   id:string,name:string,category:string,price:number,currency?:string,location:string,images:string[],
   description:string,shortDescription?:string,status:string,isActive:boolean,
-  vendor?:{name:string,businessName:string}|null
+  vendor?:{name:string,businessName:string,subscriptionPlan?:string}|null
 }
 export type Catalog={services:Omit<Service,"description">[],pagination:Pagination}
 const taka = new Intl.NumberFormat("en-BD", {maximumFractionDigits:2})
@@ -24,7 +25,7 @@ export function Cards({services}:Pick<Catalog,"services">){
           className="object-cover motion-safe:transition-transform duration-500 group-hover:scale-105"/>
       </div>
       <div className="p-5 break-words">
-        <p className="eyebrow">{categoryLabel(s.category)}</p>
+        <p className="eyebrow">{categoryLabel(s.category)} {s.vendor?.subscriptionPlan==="premium" && <PremiumBadge/>}</p>
         <h3 className="font-serif text-xl mb-3">{s.name}</h3>
         <div className="flex justify-between gap-2 text-sm"><span>{s.location}</span><strong className="text-rose-800">{price(s)}</strong></div>
       </div>
